@@ -12,7 +12,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path='/' element={<HomePage />} />
-        <Route path='/forecast' element={<ForecastPage />} />
+        <Route path='/forecast/:city' element={<ForecastPage />} />
         <Route path='/favorites' element={<FavoritesPage />} />
       </Routes>
     </div>

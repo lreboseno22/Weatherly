@@ -4,7 +4,6 @@ export default function Navbar(){
     return (
         <nav>
             <Link to="/">Home</Link>
-            <Link to="/forecast">Forecast</Link>
             <Link to="/favorites">Favorites</Link>
         </nav>
     )
