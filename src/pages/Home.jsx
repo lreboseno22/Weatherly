@@ -40,10 +40,10 @@ export default function HomePage(){
                         <p>Humiditiy: {weather.current.humidity}%</p>
                         <p>Wind: {weather.current.wind_mph} mph</p>
                     </div>
-                    <Link key={weather.location.name} to={`/forecast/${weather.location.name}`} className="forecase-link"> View 7-day Forecast</Link>
+                    <Link key={weather.location.name} to={`/forecast/${weather.location.name}`} className="forecast-link"> View 7-day Forecast</Link>
                 </div>
             ) : (
-                <p className="loading">Loading waether...</p>
+                <p className="loading">Loading weather...</p>
             )}
         </div>
     )

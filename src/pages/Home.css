@@ -49,3 +49,31 @@ body {
     margin-top: 0.5rem;
     text-transform: capitalize;
 }
+
+.details {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+.forecast-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    text-decoration: none;
+    border-radius: 20px;
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    color: #5563de;
+    transition: 0.2s ease-in-out;
+}
+
+.forecast-link:hover {
+    background: #5563de;
+    color: white;
+}
+
+.loading {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
