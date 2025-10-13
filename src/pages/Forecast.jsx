@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import "./Forecast.css";
 
 export default function ForecastPage(){
     const { city } = useParams();
@@ -26,16 +27,29 @@ export default function ForecastPage(){
     if(!forecast) return <p>Loading forecast...</p>
 
     return (
-        <div>
-            <h1>Forecast for {forecast.location.name}</h1>
-            {forecast.forecast.forecastday.map((day) => (
-                <div key={day.date}> 
-                    <h3>{day.date}</h3>
-                    <p>{day.day.condition.text}</p>
-                    <p>High: {day.day.maxtemp_f}°</p>
-                    <p>Low: {day.day.mintemp_f}°</p>
+        <div className="forecast-page">
+            <h1 className="forecast-title">7-Day Forecast for {forecast.location.name}</h1>
+            <div className="forecast-grid"> 
+                {forecast.forecast.forecastday.map((day) => (
+                <div key={day.date} className="forecast-card"> 
+                    <h3 className="forecast-date">
+                        {new Date(day.date).toLocaleDateString("en-US", {
+                            weekday: "long",
+                            month: "short",
+                            day: "numeric",
+                        })}
+                    </h3>
+                    <img src={day.day.condition.icon} alt={day.day.condition.text} className="forecast-icon"/>
+
+                    <p className="forecast-condition">{day.day.condition.text}</p>
+                    <div className="temp-range">
+                        <p>High: {day.day.maxtemp_f}°F</p>
+                        <p>Low: {day.day.mintemp_f}°F</p>
+                    </div>
+                    <p className="humidity"> {day.day.avghumidity}% Humidity</p>
                 </div>
             ))}
+            </div>  
         </div>
     )
 }
