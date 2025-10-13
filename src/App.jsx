@@ -3,7 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import HomePage from './pages/Home';
 import ForecastPage from './pages/Forecast';
-import FavoritesPage from './pages/Favorites';
+import SearchPage from './pages/Search';
 
 function App() {
 
@@ -13,7 +13,7 @@ function App() {
       <Routes>
         <Route path='/' element={<HomePage />} />
         <Route path='/forecast/:city' element={<ForecastPage />} />
-        <Route path='/favorites' element={<FavoritesPage />} />
+        <Route path='/search/:city' element={<SearchPage />} />
       </Routes>
     </div>
   )
