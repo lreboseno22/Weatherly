@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
+import "./Navbar.css"
 
 export default function Navbar(){
     return (
-        <nav>
-            <Link to="/">Home</Link>
-            <Link to="/favorites">Favorites</Link>
+        <nav className="navbar">
+            <div className="nav-container">
+                <h1 className="nav-logo">SkyCast</h1>
+                <div className="nav-links">
+                    <Link to="/">Home</Link>
+                    <Link to="/favorites">Favorites</Link>
+                </div>
+            </div>
         </nav>
     )
 }

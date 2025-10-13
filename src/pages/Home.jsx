@@ -46,8 +46,29 @@ export default function HomePage(){
         getWeather()
     }, [])
 
+    const getBackgroundClass = () => {
+        if(!weather) return "default-bg";
+
+        const condition = weather.current.condition.text.toLowerCase();
+        const isDay = weather.current.is_day === 1;
+
+        if(condition.includes("sunny") || condition.includes("clear")){
+            return isDay ? "sunny-day" : "clear-night";
+        } else if(condition.includes("cloud")){
+            return isDay ? "cloudy-day" : "cloudy-night";
+        } else if(condition.includes("rain")){
+            return "rainy"
+        } else if(condition.includes("snow")){
+            return "snowy";
+        } else if(condition.includes("storm") || condition.includes("thunder")){
+            return "stormy";
+        } else {
+            return "default-bg";
+        }
+    }
+
     return (
-        <div className="home">
+        <div className={`home ${getBackgroundClass()}`}>
             {weather ? (
                 <div className="weather-card">
                         <h1 className="title">Current Weather</h1>

@@ -5,7 +5,9 @@ body {
 }
 
 .home {
+    min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     height: 100vh;
@@ -76,4 +78,36 @@ body {
 .loading {
     font-size: 1.2rem;
     opacity: 0.8;
+}
+
+.sunny-day {
+    background: linear-gradient(to bottom, #f7b733, #fc4a1a);
+}
+
+.clear-night {
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+}
+
+.cloudy-day {
+    background: linear-gradient(to bottom, #bdc3c7, #2c3e50);
+}
+
+.cloudy-night {
+    background: linear-gradient(to bottom, #434343, #000000);
+}
+
+.rainy {
+    background: linear-gradient(to bottom, #00c6ff, #0072ff);
+}
+
+.snowy {
+    background: linear-gradient(to bottom, #e6dada, #274046);
+}
+
+.stormy {
+    background: linear-gradient(to bottom, #283e51, #485563);
+}
+
+.default-bg {
+    background: linear-gradient(to bottom, #1c92d2, #f2fcfe);
 }
