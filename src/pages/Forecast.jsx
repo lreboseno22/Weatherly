@@ -2,9 +2,10 @@ import axios from "axios";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./Forecast.css";
+import { useCity } from "../context/CityContext";
 
 export default function ForecastPage(){
-    const { city } = useParams();
+    const [city] = useCity();
     const [forecast, setForecast] = useState(null);
 
     const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
@@ -13,7 +14,6 @@ export default function ForecastPage(){
     const getForecast = async () => {
         try {
             const response = await axios.get(url);
-            console.log(response.data);
             setForecast(response.data);
         } catch (err) {
             console.error("Error getting forecast:", err)

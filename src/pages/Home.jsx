@@ -1,10 +1,11 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { useCity } from "../context/CityContext";
 import { Link } from "react-router-dom";
 import "./Home.css"
 
 export default function HomePage(){
-    const [city, setCity] = useState("New York"); 
+    const [city, setCity] = useCity(); 
     const [weather, setWeather] = useState(null);
 
     const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
@@ -44,7 +45,7 @@ export default function HomePage(){
 
     useEffect(() => {
         getWeather()
-    }, [])
+    }, [city])
 
     const getBackgroundClass = () => {
         if(!weather) return "default-bg";
@@ -80,10 +81,9 @@ export default function HomePage(){
                     </div>
                     <div className="details">
                         <p>Feels like: {weather.current.feelslike_f}°F</p>
-                        <p>Humiditiy: {weather.current.humidity}%</p>
+                        <p>Humidity: {weather.current.humidity}%</p>
                         <p>Wind: {weather.current.wind_mph} mph</p>
                     </div>
-                    <Link key={weather.location.name} to={`/forecast/${weather.location.name}`} className="forecast-link"> View 7-day Forecast</Link>
                 </div>
             ) : (
                 <p className="loading">Loading weather...</p>
