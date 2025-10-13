@@ -20,3 +20,46 @@
     max-width: 1100px;
     margin: 0 auto;
 }
+
+.forecast-card {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 1.2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.forecast-date {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.forecast-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0.5rem 0;
+}
+
+.forecast-condition {
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+}
+
+.temp-range {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    font-weight: 600;
+}
+
+.humidity {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.loading {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 3rem;
+}

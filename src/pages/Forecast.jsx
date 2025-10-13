@@ -24,7 +24,7 @@ export default function ForecastPage(){
         getForecast();
     }, [city]);
 
-    if(!forecast) return <p>Loading forecast...</p>
+    if(!forecast) return <p className="loading">Loading forecast...</p>
 
     return (
         <div className="forecast-page">
@@ -43,10 +43,10 @@ export default function ForecastPage(){
 
                     <p className="forecast-condition">{day.day.condition.text}</p>
                     <div className="temp-range">
-                        <p>High: {day.day.maxtemp_f}°F</p>
-                        <p>Low: {day.day.mintemp_f}°F</p>
+                        <p className="high">↑ {Math.round(day.day.maxtemp_f)}°F</p>
+                        <p className="low">↓ {Math.round(day.day.mintemp_f)}°F</p>
                     </div>
-                    <p className="humidity"> {day.day.avghumidity}% Humidity</p>
+                    <p className="humidity">💧 {day.day.avghumidity}% Humidity</p>
                 </div>
             ))}
             </div>  
