@@ -4,16 +4,38 @@ import { Link } from "react-router-dom";
 import "./Home.css"
 
 export default function HomePage(){
-    const [city, setCity] = useState("New York"); // default city being NY just for testing but will add functionality to find users location to determine weather near them
+    const [city, setCity] = useState("New York"); 
     const [weather, setWeather] = useState(null);
 
     const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
-    const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}&aqi=no`;
+
+    const getUserCity = async () => {
+       try {
+         return new Promise((resolve) => {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const { latitude, longitude } = position.coords;
+                    const locationStr = `${latitude}, ${longitude}`;
+                    resolve(locationStr);
+                }, (err) => {
+                    console.error("Geolocation error:", err)
+                    resolve("New York");
+                }
+            )
+         })
+       } catch (err) {
+        console.error("Error getting city:", err);
+        return "New York";
+       }
+    }
 
     const getWeather = async () => {
         try {
+            const detectedCity = await getUserCity();
+            setCity(detectedCity);
+
+            const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${detectedCity}&aqi=no`;
             const response = await axios.get(url);
-            // console.log(response.data)
             setWeather(response.data);
         } catch (err) {
             console.error(err)
